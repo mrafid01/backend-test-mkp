@@ -1,5 +1,6 @@
 DROP TABLE IF EXISTS tickets;
 DROP TABLE IF EXISTS transactions;
+DROP TABLE IF EXISTS schedule_seats;
 DROP TABLE IF EXISTS schedules;
 DROP TABLE IF EXISTS seats;
 DROP TABLE IF EXISTS studios;

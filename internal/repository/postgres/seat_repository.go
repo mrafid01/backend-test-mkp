@@ -10,6 +10,8 @@ import (
 
 type SeatRepository interface {
 	GetAvailableByScheduleID(ctx context.Context, scheduleID uuid.UUID) ([]domain.ScheduleSeat, error)
+	GetByStudioID(ctx context.Context, studioID uuid.UUID) ([]domain.Seat, error)
+	BulkCreateScheduleSeat(ctx context.Context, seats []domain.ScheduleSeat) error
 }
 
 type seatRepository struct {
@@ -26,28 +28,30 @@ func (r *seatRepository) GetAvailableByScheduleID(ctx context.Context, scheduleI
 	var seats []domain.ScheduleSeat
 
 	err := r.db.WithContext(ctx).
+		Model(&domain.ScheduleSeat{}).
+		Joins("JOIN seats ON seats.id = schedule_seats.seat_id").
+		Where(
+			"schedule_seats.schedule_id = ? AND schedule_seats.status = ?",
+			scheduleID,
+			"AVAILABLE",
+		).
+		Order("seats.seat_code ASC").
 		Preload("Seat").
-		Where("schedule_id = ? AND status = ?", scheduleID, "AVAILABLE").
-		Order("seat.seat_code ASC").
 		Find(&seats).
 		Error
 
 	return seats, err
 }
 
-func (r *Repository) ListSeatsByStudio(ctx context.Context, studioID uuid.UUID) ([]domain.Seat, error) {
-	rows, err := r.Queries.ListSeatsByStudio(ctx, studioID)
-	if err != nil {
-		return nil, err
-	}
+func (r *seatRepository) GetByStudioID(ctx context.Context, studioID uuid.UUID) ([]domain.Seat, error) {
+	var seats []domain.Seat
+	err := r.db.WithContext(ctx).
+		Where("studio_id = ?", studioID).
+		Find(&seats).
+		Error
+	return seats, err
+}
 
-	var result []domain.Seat
-	for _, s := range rows {
-		result = append(result, domain.Seat{
-			ID:       s.ID,
-			StudioID: s.StudioID,
-			SeatCode: s.SeatCode,
-		})
-	}
-	return result, nil
+func (r *seatRepository) BulkCreateScheduleSeat(ctx context.Context, seats []domain.ScheduleSeat) error {
+	return r.db.WithContext(ctx).Create(&seats).Error
 }

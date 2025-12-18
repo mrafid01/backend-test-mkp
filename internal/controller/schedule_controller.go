@@ -65,7 +65,9 @@ func (h *ScheduleController) Create(c *gin.Context) {
 func (h *ScheduleController) List(c *gin.Context) {
 	ctx := c.Request.Context()
 
-	data, err := h.s.List(ctx)
+	cinemaIDStr := c.DefaultQuery("cinema_id", "")
+
+	data, err := h.s.List(ctx, cinemaIDStr)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{
 			"error": err.Error(),

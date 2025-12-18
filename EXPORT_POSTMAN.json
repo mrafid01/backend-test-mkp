@@ -1,0 +1,298 @@
+{
+	"info": {
+		"_postman_id": "80e8602e-59e7-4fdc-a7c3-4352c9f1cbf3",
+		"name": "cinema-mkp",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "24414352"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "Register",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"cobacoba@example.com\",\r\n    \"password\": \"password123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:8080/api/auth/register"
+					},
+					"response": []
+				},
+				{
+					"name": "Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"cobacoba@example.com\",\r\n    \"password\": \"password123\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:8080/api/auth/login"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Movie",
+			"item": [
+				{
+					"name": "Get All Movies",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "localhost:8080/api/movies?cinema_id=2ff68265-6515-459e-8a9d-b32969cb23e9",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"movies"
+							],
+							"query": [
+								{
+									"key": "cinema_id",
+									"value": "2ff68265-6515-459e-8a9d-b32969cb23e9",
+									"description": "required"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Schedules CRUD",
+			"item": [
+				{
+					"name": "Get List Schedules",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\": \"user1@mail.com\",\r\n    \"password\": \"password123\"\r\n}"
+						},
+						"url": {
+							"raw": "localhost:8080/api/schedules?cinema_id=2ff68265-6515-459e-8a9d-b32969cb23e9",
+							"host": [
+								"localhost"
+							],
+							"port": "8080",
+							"path": [
+								"api",
+								"schedules"
+							],
+							"query": [
+								{
+									"key": "cinema_id",
+									"value": "2ff68265-6515-459e-8a9d-b32969cb23e9",
+									"description": "optional"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Create Schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNjc1MTEsImlhdCI6MTc2NjA4MTExMSwiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJBRE1JTiIsInVzZXJfaWQiOiIzYzdlZGI1Yy00YzBkLTQyZjctOTg4ZS1mNzA1ODQzOGUzMjYifQ.aY2Zhx-nRLXLwQsgeZAjnRn5f7nZL1_FuMbHLBPdYLA"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"movie_id\": \"be3204c2-39a4-457f-8861-3d7aa2ace4c4\",\r\n    \"studio_id\": \"beec9717-298a-4fdf-8514-0c8eeb60edcc\",\r\n    \"start_time\": \"2025-12-19T01:23:45Z\",\r\n    \"price\": 47000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:8080/api/schedules"
+					},
+					"response": []
+				},
+				{
+					"name": "Update Schedule",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNjc1MTEsImlhdCI6MTc2NjA4MTExMSwiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJBRE1JTiIsInVzZXJfaWQiOiIzYzdlZGI1Yy00YzBkLTQyZjctOTg4ZS1mNzA1ODQzOGUzMjYifQ.aY2Zhx-nRLXLwQsgeZAjnRn5f7nZL1_FuMbHLBPdYLA"
+							}
+						},
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"movie_id\": \"be3204c2-39a4-457f-8861-3d7aa2ace4c4\",\r\n    \"studio_id\": \"beec9717-298a-4fdf-8514-0c8eeb60edcc\",\r\n    \"start_time\": \"2025-12-19T01:23:45Z\",\r\n    \"price\": 44000\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:8080/api/schedules/103ebcc7-9c7f-422b-8dcb-c7b81d5d9947"
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel/Delete Schedule (Soft)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNjc1MTEsImlhdCI6MTc2NjA4MTExMSwiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJBRE1JTiIsInVzZXJfaWQiOiIzYzdlZGI1Yy00YzBkLTQyZjctOTg4ZS1mNzA1ODQzOGUzMjYifQ.aY2Zhx-nRLXLwQsgeZAjnRn5f7nZL1_FuMbHLBPdYLA"
+							}
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": "localhost:8080/api/schedules/103ebcc7-9c7f-422b-8dcb-c7b81d5d9947"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Seat",
+			"item": [
+				{
+					"name": "Get Available Seat By ScheduleID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "localhost:8080/api/schedules/103ebcc7-9c7f-422b-8dcb-c7b81d5d9947/seats"
+					},
+					"response": []
+				},
+				{
+					"name": "Lock Seat",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": "localhost:8080/api/schedules/103ebcc7-9c7f-422b-8dcb-c7b81d5d9947/seats/ae32a64f-83e4-483e-a329-331e930cf8fd/lock"
+					},
+					"response": []
+				},
+				{
+					"name": "Unlock Seat",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": "localhost:8080/api/schedules/103ebcc7-9c7f-422b-8dcb-c7b81d5d9947/seats/ae32a64f-83e4-483e-a329-331e930cf8fd/unlock"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Transaction",
+			"item": [
+				{
+					"name": "Checkout Transaction",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNzA1ODAsImlhdCI6MTc2NjA4NDE4MCwiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJVU0VSIiwidXNlcl9pZCI6ImE3MmNjMjRiLWEwMzAtNGU5Mi1iMDYwLWEzNTA3NWU0MjI3ZiJ9.A-04Z7O-UIYbQU2RvoUMeRhwjXoyHLzfqksT-Z1W5CE"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"schedule_id\": \"9c2daed6-1be1-4fbc-9625-90d858dcd6f7\",\r\n    \"seat_ids\": [\"0fee7c5b-bd80-4282-bdb0-7e8ca19e0751\",\"438e6b68-c0fe-418b-8a7a-7b89bb9a54ee\"]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:8080/api/transactions/checkout"
+					},
+					"response": []
+				},
+				{
+					"name": "Confirm Transaction (Payment Gateway Callback)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNzA1ODAsImlhdCI6MTc2NjA4NDE4MCwiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJVU0VSIiwidXNlcl9pZCI6ImE3MmNjMjRiLWEwMzAtNGU5Mi1iMDYwLWEzNTA3NWU0MjI3ZiJ9.A-04Z7O-UIYbQU2RvoUMeRhwjXoyHLzfqksT-Z1W5CE"
+							}
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"status\": \"SUCCESS\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": "localhost:8080/api/transactions/c22f2117-bd87-4c82-837f-fe12d9e1135f/confirm"
+					},
+					"response": []
+				},
+				{
+					"name": "Get User MyTransactions",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNjk4MjcsImlhdCI6MTc2NjA4MzQyNywiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJVU0VSIiwidXNlcl9pZCI6ImU2NWNkZDk3LTdhMzktNDk4YS05N2VhLWMyOTcxOTQyMWRiZCJ9.szPyTecqE0-TIpwW3GHhhx6_23HoJ4itTscgkGyVQR8"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "localhost:8080/api/transactions"
+					},
+					"response": []
+				},
+				{
+					"name": "Get Transaction By ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": {
+								"token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3NjYxNjk4MjcsImlhdCI6MTc2NjA4MzQyNywiaXNzdWVyIjoiY2luZW1hLWFwaSIsInJvbGUiOiJVU0VSIiwidXNlcl9pZCI6ImU2NWNkZDk3LTdhMzktNDk4YS05N2VhLWMyOTcxOTQyMWRiZCJ9.szPyTecqE0-TIpwW3GHhhx6_23HoJ4itTscgkGyVQR8"
+							}
+						},
+						"method": "GET",
+						"header": [],
+						"url": "localhost:8080/api/transactions"
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

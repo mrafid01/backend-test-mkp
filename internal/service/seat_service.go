@@ -39,6 +39,7 @@ func (s *seatService) GetAvailableSeats(ctx context.Context, scheduleID uuid.UUI
 }
 
 func (u *seatService) LockSeat(ctx context.Context, scheduleID, seatID uuid.UUID) error {
+	// Mungkin bisa tambah validasi untuk check apakah scheduleID dan seatID memang ada dan masih AVAILABLE
 	err := u.cache.LockSeat(ctx, scheduleID.String(), seatID.String())
 	return err
 }

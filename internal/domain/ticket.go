@@ -11,5 +11,6 @@ type Ticket struct {
 	TransactionID uuid.UUID
 	SeatID        uuid.UUID
 	ScheduleID    uuid.UUID
+	Status        string `gorm:"type:ticketz_status"`
 	CreatedAt     time.Time
 }

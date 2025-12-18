@@ -14,6 +14,8 @@ CREATE TYPE seat_status AS ENUM (
 
 CREATE TYPE schedule_status AS ENUM ('ACTIVE', 'CANCELLED');
 
+CREATE TYPE ticketz_status AS ENUM ('PENDING', 'CONFIRMED', 'USED', 'REFUNDED');
+
 -- USERS
 CREATE TABLE users (
   id UUID PRIMARY KEY,
@@ -112,7 +114,8 @@ CREATE INDEX idx_transactions_schedule_id ON transactions(schedule_id);
 CREATE TABLE tickets (
   id UUID PRIMARY KEY,
   transaction_id UUID NOT NULL REFERENCES transactions(id) ON DELETE CASCADE,
-  seat_id UUID NOT NULL REFERENCES seats(id),
+  seat_id UUID NOT NULL REFERENCES schedule_seats(id),
+  status ticketz_status NOT NULL DEFAULT 'PENDING',
   schedule_id UUID NOT NULL REFERENCES schedules(id),
   created_at TIMESTAMP NOT NULL DEFAULT NOW(),
   UNIQUE (schedule_id, seat_id)

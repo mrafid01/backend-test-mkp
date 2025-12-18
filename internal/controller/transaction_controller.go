@@ -38,7 +38,7 @@ func (h *transactionController) Checkout(c *gin.Context) {
 		return
 	}
 
-	tx, err := h.s.Checkout(ctx, userID, scheduleID, req.SeatIDs)
+	tx, err := h.s.Checkout(ctx, userID, scheduleID, req.ScheduleSeatIDs)
 	if err != nil {
 		c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
 		return
@@ -52,15 +52,16 @@ func (h *transactionController) Checkout(c *gin.Context) {
 // Payment Gateway Callback
 func (h *transactionController) Confirm(c *gin.Context) {
 	ctx := c.Request.Context()
-	txID, err := uuid.Parse(c.Param("id"))
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid transaction id"})
-		return
-	}
 
 	var req dto.ConfirmTransactionRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+
+	txID, err := uuid.Parse(req.ID)
+	if err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid transaction id"})
 		return
 	}
 

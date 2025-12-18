@@ -27,7 +27,7 @@ func NewTransactionService(TransactionRepo postgres.TransactionRepository) Trans
 	}
 }
 
-func (u *transactionService) Checkout(ctx context.Context, userID, scheduleID uuid.UUID, seatIDs []string) (*domain.Transaction, error) {
+func (u *transactionService) Checkout(ctx context.Context, userID, scheduleID uuid.UUID, scheduleSeatIDs []string) (*domain.Transaction, error) {
 	var result *domain.Transaction
 
 	err := u.TransactionRepo.WithTransaction(ctx, func(txRepo postgres.TransactionRepository) error {
@@ -39,7 +39,7 @@ func (u *transactionService) Checkout(ctx context.Context, userID, scheduleID uu
 			return errors.New("schedule cancelled")
 		}
 
-		totalPrice := float64(len(seatIDs)) * schedule.Price
+		totalPrice := float64(len(scheduleSeatIDs)) * schedule.Price
 
 		tx := &domain.Transaction{
 			ID:         uuid.New(),
@@ -54,11 +54,11 @@ func (u *transactionService) Checkout(ctx context.Context, userID, scheduleID uu
 			return err
 		}
 
-		if err := txRepo.CreateTickets(ctx, tx.ID, scheduleID, seatIDs); err != nil {
+		if err := txRepo.CreateTickets(ctx, tx.ID, scheduleID, scheduleSeatIDs); err != nil {
 			return err
 		}
 
-		if err := txRepo.MarkSeatsBooked(ctx, seatIDs); err != nil {
+		if err := txRepo.MarkSeatsBooked(ctx, scheduleID, scheduleSeatIDs); err != nil {
 			return err
 		}
 

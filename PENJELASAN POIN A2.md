@@ -17,21 +17,16 @@ Fokus utama perancangan sistem ini adalah:
 
 Berikut adalah alur sistem pembelian tiket bioskop yang dapat direpresentasikan dalam bentuk flowchart (topologi ini nantinya dapat digambar ulang pada platform draw.io).
 
-### Alur Pembelian Tiket
-
-1. User membuka aplikasi
-2. User memilih kota dan cabang bioskop
-3. User memilih film dan jadwal tayang
-4. Sistem menampilkan denah kursi (seat map)
-5. User memilih kursi
-6. Sistem melakukan proses penguncian kursi (seat locking)
-7. User melakukan proses checkout
-8. Sistem memproses pembayaran
-9. Sistem mengonfirmasi transaksi
-10. Sistem menyimpan data tiket dan memperbarui status kursi
-11. Proses selesai
+### Flowchart Pembelian Tiket
+![Flowchart Pembelian Tiket](Flowchart%20Pembelian%20Tiket.jpg)
 
 Apabila kursi yang dipilih telah dikunci oleh user lain, sistem akan menampilkan informasi bahwa kursi tersebut tidak tersedia dan user diminta untuk memilih kursi lain.
+
+### Flowchart Pembatalan dari Bioskop
+![Flowchart Pembelian Tiket](Flowchart%20Pembatalan%20dari%20Bioskop.jpg)
+
+
+
 
 
 
@@ -69,9 +64,7 @@ seat_lock:{schedule_id}:{seat_number}
 Sistem menggunakan status kursi sebagai berikut:
 
 * **AVAILABLE**: Kursi tersedia dan belum dipilih
-* **LOCKED**: Kursi sedang dikunci oleh user
 * **BOOKED**: Kursi telah dibayar dan tiket telah diterbitkan
-* **RELEASED**: Kursi dilepas kembali (refund atau pembatalan)
 
 ### Pencatatan Tiket
 

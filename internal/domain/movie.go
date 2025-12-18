@@ -7,7 +7,7 @@ import (
 )
 
 type Movie struct {
-	ID              uuid.UUID
+	ID              uuid.UUID `gorm:"type:uuid;primaryKey"`
 	Title           string
 	DurationMinutes int
 	CreatedAt       time.Time

@@ -49,7 +49,6 @@ func JWTAuth() gin.HandlerFunc {
 			return
 		}
 
-		// ✅ Exp, nbf, iat otomatis divalidasi oleh jwt/v5
 		if claims.ExpiresAt == nil || claims.ExpiresAt.Before(time.Now()) {
 			c.AbortWithStatusJSON(http.StatusUnauthorized, gin.H{
 				"message": "token expired",
