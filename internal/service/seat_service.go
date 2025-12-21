@@ -2,12 +2,15 @@ package service
 
 import (
 	"context"
+	"errors"
 
 	"github.com/google/uuid"
 	"github.com/mrafid01/backend-test-mkp/internal/domain"
 	"github.com/mrafid01/backend-test-mkp/internal/repository/postgres"
 	redisrepo "github.com/mrafid01/backend-test-mkp/internal/repository/redis"
 )
+
+var ErrSeatAlreadyLocked = errors.New("seat already locked")
 
 // SOMETHING WRONG
 type SeatRepository interface {
@@ -40,7 +43,14 @@ func (s *seatService) GetAvailableSeats(ctx context.Context, scheduleID uuid.UUI
 
 func (u *seatService) LockSeat(ctx context.Context, scheduleID, seatID uuid.UUID) error {
 	// Mungkin bisa tambah validasi untuk check apakah scheduleID dan seatID memang ada dan masih AVAILABLE
-	err := u.cache.LockSeat(ctx, scheduleID.String(), seatID.String())
+	isLocked, err := u.cache.IsLocked(ctx, scheduleID.String(), seatID.String())
+	if err != nil {
+		return err
+	}
+	if isLocked {
+		return ErrEmailAlreadyUsed
+	}
+	err = u.cache.LockSeat(ctx, scheduleID.String(), seatID.String())
 	return err
 }
 

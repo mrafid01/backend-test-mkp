@@ -131,7 +131,7 @@ func seedSchedulesAndSeats(db *gorm.DB) {
 			ID:        uuid.New(),
 			MovieID:   movies[i%len(movies)].ID,
 			StudioID:  studios[i%len(studios)].ID,
-			StartTime: time.Now().Add(time.Hour * time.Duration(i+1)),
+			StartTime: time.Now().Add(24 * time.Hour * time.Duration(i+1)),
 			Price:     50000,
 			Status:    "ACTIVE",
 		}

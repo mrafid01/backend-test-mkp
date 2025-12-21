@@ -155,7 +155,7 @@ GET    /api/transactions/:id
 
 * Kursi dikunci sementara menggunakan **Redis**
 * Lock memiliki **expired time**
-* Jika pembayaran berhasil → kursi menjadi **SOLD**
+* Jika pembayaran berhasil → kursi menjadi **BOOKED**
 * Jika timeout / cancel → kursi otomatis **AVAILABLE kembali**
 
 Pendekatan ini memastikan:

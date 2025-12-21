@@ -47,6 +47,10 @@ func (h *SeatController) Lock(c *gin.Context) {
 	}
 
 	if err := h.s.LockSeat(c, scheduleID, seatID); err != nil {
+		if err == service.ErrSeatAlreadyLocked {
+			c.JSON(http.StatusConflict, gin.H{"error": err.Error()})
+			return
+		}
 		c.JSON(http.StatusConflict, gin.H{"error": "seat already locked"})
 		return
 	}

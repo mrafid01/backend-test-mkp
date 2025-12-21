@@ -8,6 +8,7 @@ DROP TABLE IF EXISTS cinemas;
 DROP TABLE IF EXISTS movies;
 DROP TABLE IF EXISTS users;
 
+DROP TYPE IF EXISTS ticketz_status;
 DROP TYPE IF EXISTS schedule_status;
 DROP TYPE IF EXISTS transaction_status;
 DROP TYPE IF EXISTS user_role;
